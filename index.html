@@ -3,11 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vigía de Respuestas VIP — Que ningún cliente importante se pierda</title>
-<meta name="description" content="App para Android que alerta con sonido, voz y vibración solo de tus contactos VIP en WhatsApp, SMS, Messenger y Telegram. 5 días gratis · Licencia de lanzamiento $3.">
+<title>Vigía VIP | Alertas VIP para WhatsApp, Telegram, SMS y Messenger en Android</title>
+<meta name="description" content="Nunca vuelvas a perder un mensaje importante. Vigía VIP genera alertas con voz, sonido y vibración para contactos prioritarios en WhatsApp, WhatsApp Business, Telegram, Messenger y SMS en Android.">
+<meta name="keywords" content="alertas whatsapp, alarma whatsapp android, mensajes importantes, contactos VIP, whatsapp business, telegram, sms, android notifications, alerta mensajes importantes">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Vigía VIP">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Vigía VIP | No vuelvas a perder un mensaje importante">
+<meta property="og:description" content="Alertas inteligentes con voz, sonido y vibración para contactos prioritarios en Android.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vigía VIP">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vigía VIP">
+<meta name="twitter:description" content="Alertas inteligentes para mensajes importantes.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"SoftwareApplication",
+ "name":"Vigía VIP",
+ "applicationCategory":"BusinessApplication",
+ "operatingSystem":"Android",
+ "description":"Aplicación Android para detectar mensajes importantes y generar alertas especiales para contactos prioritarios.",
+ "offers":{
+   "@type":"Offer",
+   "price":"3",
+   "priceCurrency":"USD"
+ }
+}
+</script>
+
 <style>
 :root{
   --bg:#070B14; --bg-soft:#0B1120; --card:#101A2C; --card-2:#0E1728;
@@ -177,6 +210,12 @@ nav.scrolled{background:rgba(7,11,20,.82);backdrop-filter:blur(14px);border-colo
 .faq-body>div{overflow:hidden}
 .faq-body p{padding:0 1.35rem 1.2rem;font-size:.9rem;color:var(--muted)}
 
+.seo-section{background:var(--bg);border-top:1px solid var(--line)}
+.seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.seo-block{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:2rem}
+.seo-block h3{font-size:1.15rem;font-weight:700;color:var(--gold);margin-bottom:.8rem}
+.seo-block p{font-size:.95rem;color:var(--muted);line-height:1.7}
+
 .final{background:var(--bg);text-align:center}
 .final .panel{max-width:780px;margin-inline:auto;background:linear-gradient(135deg,rgba(246,185,59,.12),rgba(37,211,102,.06));
   border:1px solid rgba(246,185,59,.3);border-radius:26px;padding:clamp(2.5rem,6vw,4rem)}
@@ -201,7 +240,7 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
 
 @media(max-width:960px){
-  .hero-grid,.feat-grid,.ben-grid,.price-wrap{grid-template-columns:1fr}
+  .hero-grid,.feat-grid,.ben-grid,.price-wrap,.seo-grid{grid-template-columns:1fr}
   .hero-visual{order:-1;max-width:520px;margin-inline:auto}
   .float-card{left:8px}
   .steps-grid{grid-template-columns:1fr 1fr}
@@ -224,10 +263,11 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
       <span class="brand-mark">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
       </span>
-      <span>Vigía VIP<small>Respuestas de contacto</small></span>
+      <span>Vigía VIP<small>Alertas inteligentes Android</small></span>
     </a>
     <ul class="nav-links">
       <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#que-es">¿Qué es?</a></li>
       <li><a href="#como">Cómo funciona</a></li>
       <li><a href="#precio">Precio</a></li>
       <li><a href="#faq">Preguntas</a></li>
@@ -246,8 +286,9 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
         Android · Sin root · Prueba 5 días
       </span>
-      <h1>¿Tu próximo cliente importante te escribe…<br>y <span class="hl">no lo ves?</span></h1>
-      <p class="lead">Vigía de Respuestas VIP vigila tus notificaciones y <b>suena con alarma, voz y vibración solo cuando te escriben tus contactos VIP</b> por WhatsApp, SMS, Messenger o Telegram. El resto del ruido, ni lo enteras.</p>
+      <h1>Nunca Pierdas un Mensaje Importante en <span class="hl">WhatsApp, Telegram o SMS</span></h1>
+      <p class="lead">Vigía VIP es una aplicación para Android que detecta mensajes de contactos prioritarios y genera alertas especiales mediante voz, sonido y vibración para ayudarte a responder rápidamente a clientes, familiares, socios o contactos importantes.</p>
+      <p class="lead" style="font-size:.95rem;margin-top:-1rem;margin-bottom:2rem"><b style="color:var(--gold)">Ideal para empresas, autónomos, vendedores, profesionales y cualquier persona que necesite recibir alertas inmediatas de mensajes importantes.</b></p>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="https://mega.nz/file/6kYHHTxL#OM03uKRtxmb99ow8hvTfFxO7tOF3HyynpIj6Vk6ahYA" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -265,7 +306,7 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
       </div>
     </div>
     <div class="hero-visual" data-reveal>
-      <div class="hero-frame"><img src="imagen-1.jpg" alt="Un empresario se alarma al descubrir que perdió el mensaje de un cliente importante; Vigía VIP lo habría avisado"></div>
+      <div class="hero-frame"><img src="imagen-1.jpg" alt="Aplicación Android para detectar mensajes importantes de WhatsApp y Telegram"></div>
       <div class="float-card">
         <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></span>
         <span><b>Contacto VIP · Juan Pérez</b><i>"¿Podemos hablar?" — WhatsApp</i></span>
@@ -289,41 +330,41 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
   <div class="container">
     <div class="head center">
       <span class="eyebrow">Funciones principales</span>
-      <h2>Tus contactos VIP, siempre en primer plano</h2>
-      <p class="lead">No es otro gestor de mensajes: es un vigilante que solo interrumpe por lo que de verdad importa.</p>
+      <h2>Funciones Avanzadas para Detectar Mensajes Importantes en Android</h2>
+      <p class="lead">Recibe alertas inteligentes únicamente cuando te escriben los contactos que realmente importan.</p>
     </div>
     <div class="feat-grid">
-      <img class="feat-img" src="imagen-2.jpg" alt="Pantalla de Vigía VIP con la lista de contactos VIP: clientes, familia, amigos y socios" data-reveal loading="lazy">
+      <img class="feat-img" src="imagen-2.jpg" alt="Pantalla de configuración de contactos VIP en la aplicación Vigía VIP" data-reveal loading="lazy">
       <div class="cards">
         <div class="card" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></span>
-          <h3>Alarma con voz</h3>
-          <p>Anuncia en voz alta quién escribe, por qué canal y qué dice. Manos libres real.</p>
+          <h3>Alarma de Voz para Mensajes Importantes</h3>
+          <p>Recibe alertas de voz que anuncian quién escribe y qué dice en WhatsApp, Telegram o SMS. Ideal para mantener las manos libres mientras trabajas.</p>
         </div>
         <div class="card" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M1 9v6M23 9v6"/></svg></span>
-          <h3>App cerrada = sigue alerta</h3>
-          <p>Alarma nativa a pantalla completa: enciende el móvil, sube el volumen y vibra.</p>
+          <h3>Alertas Incluso con la Pantalla Bloqueada</h3>
+          <p>Las notificaciones inteligentes funcionan con la app cerrada. La alarma nativa enciende tu Android y avisa de mensajes prioritarios al instante.</p>
         </div>
         <div class="card" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
-          <h3>Historial persistente</h3>
-          <p>Todo se guarda en SQLite: busca, filtra, conserva (📌), purga y exporta CSV/JSON.</p>
+          <h3>Historial Completo de Notificaciones y Mensajes</h3>
+          <p>Todo se guarda en SQLite: busca, filtra, conserva (📌), purga y exporta CSV/JSON. Nunca pierdas un mensaje importante de tus contactos VIP.</p>
         </div>
         <div class="card" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-          <h3>Respuesta rápida</h3>
-          <p>Responde, llama o abre el chat desde la alarma, sin perder tiempo buscando.</p>
+          <h3>Responder Directamente desde la Alerta</h3>
+          <p>Responde por WhatsApp, SMS, llamada o correo directamente desde la alarma. Ahorra tiempo y reacciona rápido a mensajes importantes de clientes.</p>
         </div>
         <div class="card" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-          <h3>Sin root, sin trucos</h3>
-          <p>Solo el permiso estándar de "Acceso a notificaciones", que tú revocas cuando quieras.</p>
+          <h3>Instalación Segura sin Root</h3>
+          <p>Solo requiere el permiso estándar de Android "Acceso a notificaciones". Sin root, sin complicaciones. Tú controlas los permisos en todo momento.</p>
         </div>
         <div class="card" data-reveal>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-          <h3>VIP por canal</h3>
-          <p>Activa o pausa cada contacto por canal, importa/exporta tu lista en JSON.</p>
+          <h3>Gestión Inteligente de Contactos VIP</h3>
+          <p>Activa o pausa cada contacto por canal: WhatsApp, WhatsApp Business, SMS, Messenger o Telegram. Importa/exporta tu lista en JSON.</p>
         </div>
       </div>
     </div>
@@ -334,20 +375,20 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
   <div class="container ben-grid">
     <div>
       <span class="eyebrow">Por qué funciona</span>
-      <h2 style="margin-bottom:1rem">Que ningún mensaje importante se pierda</h2>
-      <p class="lead" style="margin-bottom:1.5rem">Tú decides quién merece una alerta. La app hace el resto, en segundo plano, 24/7.</p>
+      <h2 style="margin-bottom:1rem">Recibe Alertas Inteligentes de los Mensajes que Realmente Importan</h2>
+      <p class="lead" style="margin-bottom:1.5rem">Tú decides qué contactos prioritarios merecen una alerta inmediata. Vigía VIP monitoriza tus notificaciones en Android para que no pierdas oportunidades de negocio y puedas responder rápidamente a mensajes importantes.</p>
       <ul class="ben-list">
         <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div><b>Lee el remitente y el texto real</b><p>Mensajes largos, fotos, audios y hasta chats de grupo ("Nombre: texto"). Si llega un número, lo busca en tus contactos.</p></div></li>
+          <div><b>Lee el remitente y el texto real</b><p>Mensajes largos, fotos, audios y chats de grupo. Si llega un número, lo busca en tus contactos Android.</p></div></li>
         <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div><b>4 tonos y duración configurable</b><p>15, 30 o 60 segundos, o hasta que silencies. Restaura tu volumen al terminar.</p></div></li>
+          <div><b>4 tonos y duración configurable</b><p>15, 30 o 60 segundos, o hasta que silencies. Restaura tu volumen al terminar la alerta.</p></div></li>
         <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           <div><b>Responde por el medio que elijas</b><p>WhatsApp, SMS directo, llamada, correo, compartir o copiar el mensaje. Con texto previo opcional.</p></div></li>
         <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div><b>Panel de diagnóstico real</b><p>Estado de los 10 permisos y del motor en un vistazo, con acceso directo a cada ajuste.</p></div></li>
+          <div><b>Panel de diagnóstico real</b><p>Estado de los 10 permisos y del motor en un vistazo, con acceso directo a cada ajuste de Android.</p></div></li>
       </ul>
     </div>
-    <img class="ben-img" src="imagen-3.jpg" alt="Mujer profesional sonriendo con su móvil: con Vigía VIP ningún mensaje importante se pierde" data-reveal loading="lazy">
+    <img class="ben-img" src="imagen-3.jpg" alt="Profesional recibiendo una alerta de mensaje importante en Android" data-reveal loading="lazy">
   </div>
 </section>
 
@@ -358,10 +399,10 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
       <h2>En 4 pasos y menos de 3 minutos</h2>
     </div>
     <div class="steps-grid">
-      <div class="step" data-reveal><span class="num">PASO 01</span><h3>Descarga la APK</h3><p>Botón de descarga con enlace directo. Instálala aceptando "apps desconocidas".</p></div>
+      <div class="step" data-reveal><span class="num">PASO 01</span><h3>Descarga la APK</h3><p>Botón de descarga con enlace directo. Instálala aceptando "apps desconocidas" en Android.</p></div>
       <div class="step" data-reveal><span class="num">PASO 02</span><h3>Concede permisos</h3><p>Acceso a notificaciones, mostrar sobre otras apps y sin restricción de batería.</p></div>
-      <div class="step" data-reveal><span class="num">PASO 03</span><h3>Añade tus VIPs</h3><p>Elige contactos y canales: clientes, socios, familia. Pausa o silencia a quien quieras.</p></div>
-      <div class="step" data-reveal><span class="num">PASO 04</span><h3>Activa vigilancia</h3><p>Pulsa "Activar Vigilancia" y prueba la alarma. A partir de ahí, trabaja sola.</p></div>
+      <div class="step" data-reveal><span class="num">PASO 03</span><h3>Añade tus VIPs</h3><p>Elige contactos prioritarios y canales: clientes, socios, familia. Pausa o silencia a quien quieras.</p></div>
+      <div class="step" data-reveal><span class="num">PASO 04</span><h3>Activa vigilancia</h3><p>Pulsa "Activar Vigilancia" y prueba la alarma. A partir de ahí, trabaja sola en segundo plano.</p></div>
     </div>
     <p style="text-align:center;margin-top:2rem;font-size:.85rem;color:var(--faint)">¿Atascado? El <a href="https://mega.nz/file/f0JTGRCZ#03dfHdMDB6cQwqRv7SN1O8ziBwFBr8LY7uiTNeJwQY0" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">tutorial completo en PDF</a> explica cada ajuste, incluida la configuración para Xiaomi, Huawei, Oppo y Samsung.</p>
   </div>
@@ -404,6 +445,30 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
   </div>
 </section>
 
+<section class="seo-section" id="que-es">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Sobre la aplicación</span>
+      <h2>¿Qué es Vigía VIP?</h2>
+    </div>
+    <div class="seo-grid">
+      <div class="seo-block" data-reveal>
+        <h3>Aplicación Android para alertas inteligentes</h3>
+        <p>Vigía VIP es una aplicación para Android diseñada para ayudar a profesionales, emprendedores, comerciales, empresas y usuarios particulares a identificar rápidamente mensajes importantes procedentes de contactos prioritarios.</p>
+        <p style="margin-top:.8rem">La aplicación monitoriza notificaciones de WhatsApp, WhatsApp Business, Telegram, Messenger y SMS para generar alertas especiales mediante sonido, voz y vibración cuando recibe mensajes de contactos previamente seleccionados.</p>
+      </div>
+      <div class="seo-block" data-reveal>
+        <h3>¿Para Quién es Útil Vigía VIP?</h3>
+        <p>Es una solución ideal para empresarios, vendedores, autónomos, técnicos de guardia, responsables de atención al cliente, profesionales independientes y cualquier usuario que no quiera perder oportunidades importantes por una notificación que pasó desapercibida.</p>
+      </div>
+      <div class="seo-block" data-reveal style="grid-column:1/-1">
+        <h3>Alertas Inteligentes para No Perder Oportunidades</h3>
+        <p>Cada mensaje importante puede representar una venta, una oportunidad profesional o una comunicación urgente. Vigía VIP ayuda a destacar únicamente los mensajes que realmente importan para que puedas reaccionar de forma rápida y eficiente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="container">
     <div class="head center">
@@ -411,6 +476,12 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
       <h2>Todo lo que quieres saber antes de instalar</h2>
     </div>
     <div class="faq-list">
+      <div class="faq-item"><button>¿Cómo recibir alertas especiales para contactos importantes en Android?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>Instala Vigía VIP, concede el permiso de acceso a notificaciones y añade tus contactos prioritarios. La app monitoriza WhatsApp, Telegram, SMS y Messenger, generando alertas con voz, sonido y vibración solo cuando te escriben los contactos que tú eliges. Funciona incluso con la pantalla bloqueada.</p></div></div></div>
+      <div class="faq-item"><button>¿Cómo evitar perder mensajes importantes de WhatsApp?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>Con Vigía VIP configuras qué contactos de WhatsApp merecen una alerta especial. Cuando te escriben, la app dispara una alarma con voz que anuncia quién escribe y qué dice, además de guardar el mensaje en el historial. Así nunca más perderás un mensaje importante entre decenas de notificaciones.</p></div></div></div>
+      <div class="faq-item"><button>¿Funciona Vigía VIP con WhatsApp Business?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>Sí, Vigía VIP es totalmente compatible con WhatsApp Business. Monitoriza tanto WhatsApp normal como Business, detectando mensajes de clientes prioritarios y generando alertas inmediatas. Ideal para autónomos y empresas que necesitan responder rápido a sus clientes más importantes.</p></div></div></div>
       <div class="faq-item"><button>¿La app lee mis mensajes sin mi permiso?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
         <div class="faq-body"><div><p>No. Requiere el permiso estándar de Android "Acceso a notificaciones", que tú concedes manualmente y puedes revocar en cualquier momento. No necesita root.</p></div></div></div>
       <div class="faq-item"><button>¿Funciona con la app cerrada o la pantalla apagada?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -430,8 +501,8 @@ footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font
 <section class="final">
   <div class="container">
     <div class="panel" data-reveal>
-      <h2>Deja de perder clientes por un mensaje sin leer</h2>
-      <p>Descárgala ahora y compruébalo durante 5 días, gratis y sin compromiso.</p>
+      <h2>No Pierdas Más Mensajes Importantes</h2>
+      <p>Prueba Vigía VIP gratis durante 5 días y descubre cómo mantener bajo control las notificaciones que realmente importan.</p>
       <div class="btns">
         <a class="btn btn-gold" href="https://mega.nz/file/6kYHHTxL#OM03uKRtxmb99ow8hvTfFxO7tOF3HyynpIj6Vk6ahYA" target="_blank" rel="noopener">⬇ Descargar APK</a>
         <a class="btn btn-ghost" href="https://mega.nz/file/f0JTGRCZ#03dfHdMDB6cQwqRv7SN1O8ziBwFBr8LY7uiTNeJwQY0" target="_blank" rel="noopener">📖 Ver tutorial</a>
