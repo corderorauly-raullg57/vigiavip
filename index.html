@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigía de Respuestas VIP — Que ningún cliente importante se pierda</title>
+<meta name="description" content="App para Android que alerta con sonido, voz y vibración solo de tus contactos VIP en WhatsApp, SMS, Messenger y Telegram. 5 días gratis · Licencia de lanzamiento $3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070B14; --bg-soft:#0B1120; --card:#101A2C; --card-2:#0E1728;
+  --line:rgba(148,163,184,.16); --line-2:rgba(148,163,184,.28);
+  --text:#E7ECF4; --muted:#93A2B8; --faint:#64748B;
+  --gold:#F6B93B; --gold-soft:rgba(246,185,59,.12);
+  --green:#22C55E; --wa:#25D366;
+  --paper:#F5F7FB; --ink:#0F172A; --ink-soft:#334155;
+  --r:18px; --r-sm:12px;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.55);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+::selection{background:var(--gold);color:#0A0F1C}
+
+.container{width:min(1120px,92%);margin-inline:auto}
+section{padding:clamp(4rem,9vw,6.5rem) 0}
+
+/* ---------- Utilidades ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  background:var(--gold-soft);border:1px solid rgba(246,185,59,.25);
+  padding:.45rem 1rem;border-radius:99px;margin-bottom:1.2rem}
+.eyebrow svg{width:14px;height:14px}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lead{color:var(--muted);font-size:1.05rem;max-width:640px}
+.head{margin-bottom:clamp(2.5rem,5vw,4rem)}
+.head.center{text-align:center}
+.head.center .lead{margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  font-weight:700;font-size:.98rem;padding:.95rem 1.7rem;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex-shrink:0}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-gold{background:var(--gold);color:#0A0F1C;box-shadow:0 12px 30px -12px rgba(246,185,59,.55)}
+.btn-gold:hover{box-shadow:0 18px 38px -12px rgba(246,185,59,.65)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 30px -12px rgba(37,211,102,.5)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-dark{background:var(--ink);color:#fff}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;inset:0 0 auto;z-index:100;transition:background .3s,border-color .3s;
+  border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(7,11,20,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#D98E1B);
+  display:grid;place-items:center;color:#0A0F1C;box-shadow:0 6px 18px -6px rgba(246,185,59,.6)}
+.brand-mark svg{width:19px;height:19px}
+.brand small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem;font-size:.92rem;font-weight:600;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav .btn{padding:.6rem 1.2rem;font-size:.88rem}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:calc(72px + clamp(3rem,7vw,5rem)) 0 clamp(4rem,8vw,6rem);
+  background:
+    radial-gradient(700px 420px at 85% 8%,rgba(246,185,59,.14),transparent 60%),
+    radial-gradient(600px 400px at 10% 90%,rgba(37,211,102,.07),transparent 60%),
+    var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 72%);
+          mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 72%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-bottom:1.3rem}
+.hero h1 .hl{color:var(--gold);position:relative;white-space:nowrap}
+.hero p.lead{margin-bottom:2rem;font-size:1.08rem}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.trust{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:.45rem}
+.trust svg{width:15px;height:15px;color:var(--green)}
+.hero-visual{position:relative}
+.hero-frame{border-radius:22px;border:1px solid var(--line-2);background:var(--card);
+  padding:10px;box-shadow:var(--shadow)}
+.hero-frame img{border-radius:16px}
+.float-card{position:absolute;left:-22px;bottom:34px;background:rgba(13,20,36,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--line-2);border-radius:14px;padding:.85rem 1.1rem;display:flex;gap:.8rem;align-items:center;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7);animation:float 5s ease-in-out infinite}
+.float-card .dot{width:38px;height:38px;border-radius:10px;background:rgba(255,42,42,.15);
+  display:grid;place-items:center;color:#FF6B6B;flex-shrink:0}
+.float-card b{display:block;font-size:.86rem}
+.float-card i{font-style:normal;font-size:.76rem;color:var(--muted)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- Franja canales ---------- */
+.channels{border-block:1px solid var(--line);background:var(--bg-soft);padding:1.1rem 0}
+.ch-in{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;font-size:.85rem;color:var(--faint)}
+.ch-in b{color:var(--muted);font-weight:600;margin-right:.4rem}
+.pill{display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:600;color:var(--text);
+  border:1px solid var(--line-2);border-radius:99px;padding:.4rem .95rem;background:var(--card-2)}
+.pill .sw{width:8px;height:8px;border-radius:50%}
+
+/* ---------- Features (imagen 2) ---------- */
+.features{background:var(--bg)}
+.feat-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.feat-img{border-radius:22px;border:1px solid var(--line-2);box-shadow:var(--shadow)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;
+  transition:border-color .3s,transform .3s var(--ease),background .3s}
+.card:hover{border-color:rgba(246,185,59,.45);transform:translateY(-4px);background:var(--card-2)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--gold-soft);color:var(--gold);
+  display:grid;place-items:center;margin-bottom:1rem}
+.card .ic svg{width:22px;height:22px}
+.card h3{font-size:1.02rem;font-weight:700;margin-bottom:.4rem}
+.card p{font-size:.88rem;color:var(--muted)}
+
+/* ---------- Beneficios (imagen 3) ---------- */
+.benefits{background:var(--bg-soft);border-block:1px solid var(--line)}
+.ben-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.ben-list li{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.ben-list li:last-child{border-bottom:none}
+.ben-list .tick{flex-shrink:0;width:26px;height:26px;border-radius:50%;margin-top:.15rem;
+  background:rgba(34,197,94,.14);color:var(--green);display:grid;place-items:center}
+.ben-list .tick svg{width:14px;height:14px}
+.ben-list b{display:block;margin-bottom:.15rem}
+.ben-list p{font-size:.9rem;color:var(--muted)}
+.ben-img{border-radius:22px;border:1px solid var(--line-2);box-shadow:var(--shadow)}
+
+/* ---------- Pasos ---------- */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:st}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.7rem 1.4rem}
+.step .num{font-size:.75rem;font-weight:800;letter-spacing:.12em;color:var(--gold);margin-bottom:.8rem;display:block}
+.step h3{font-size:.98rem;margin-bottom:.4rem}
+.step p{font-size:.85rem;color:var(--muted)}
+.step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-.6rem;width:1.2rem;height:1px;background:var(--line-2)}
+
+/* ---------- Precio ---------- */
+.pricing{background:
+  radial-gradient(600px 380px at 50% 0%,rgba(246,185,59,.1),transparent 65%),var(--bg)}
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;max-width:980px;margin-inline:auto}
+.price-note h3{font-size:1.3rem;margin-bottom:.8rem}
+.price-note p{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+.price-note .flow{font-size:.85rem;color:var(--muted);border-left:2px solid var(--gold);padding-left:1rem}
+.price-note .flow b{color:var(--text)}
+.price-card{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid rgba(246,185,59,.35);
+  border-radius:22px;padding:2.4rem 2.2rem;box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(246,185,59,.08) inset;position:relative}
+.price-card .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#0A0F1C;font-size:.72rem;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;padding:.35rem 1.1rem;border-radius:99px;white-space:nowrap}
+.price-row{display:flex;align-items:baseline;gap:.8rem;justify-content:center;margin:.4rem 0 .2rem}
+.price-row .old{font-size:1.4rem;color:var(--faint);text-decoration:line-through;font-weight:600}
+.price-row .now{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;color:var(--gold)}
+.price-row .cur{font-size:1rem;color:var(--muted);font-weight:600}
+.price-sub{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:1.6rem}
+.price-sub b{color:var(--green)}
+.price-card ul{margin-bottom:1.8rem}
+.price-card li{display:flex;gap:.65rem;font-size:.9rem;padding:.42rem 0;color:#CBD5E1}
+.price-card li svg{width:16px;height:16px;color:var(--gold);flex-shrink:0;margin-top:.28rem}
+.price-card .btn{width:100%;margin-bottom:.7rem}
+.price-fine{font-size:.75rem;color:var(--faint);text-align:center;margin-top:.6rem}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--bg-soft);border-top:1px solid var(--line)}
+.faq-list{max-width:760px;margin-inline:auto}
+.faq-item{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);margin-bottom:.8rem;overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:rgba(246,185,59,.4)}
+.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:none;border:none;color:var(--text);font-family:inherit;font-size:.98rem;font-weight:700;
+  text-align:left;padding:1.15rem 1.35rem;cursor:pointer}
+.faq-item .chev{width:20px;height:20px;color:var(--gold);transition:transform .3s var(--ease);flex-shrink:0}
+.faq-item.open .chev{transform:rotate(45deg)}
+.faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.faq-item.open .faq-body{grid-template-rows:1fr}
+.faq-body>div{overflow:hidden}
+.faq-body p{padding:0 1.35rem 1.2rem;font-size:.9rem;color:var(--muted)}
+
+/* ---------- CTA final ---------- */
+.final{background:var(--bg);text-align:center}
+.final .panel{max-width:780px;margin-inline:auto;background:linear-gradient(135deg,rgba(246,185,59,.12),rgba(37,211,102,.06));
+  border:1px solid rgba(246,185,59,.3);border-radius:26px;padding:clamp(2.5rem,6vw,4rem)}
+.final h2{margin-bottom:.8rem}
+.final p{color:var(--muted);margin-bottom:2rem}
+.final .btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);background:#05080F;padding:2.5rem 0;font-size:.85rem;color:var(--faint)}
+.foot-in{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a:hover{color:var(--gold)}
+.foot-legal{width:100%;padding-top:1.5rem;border-top:1px solid var(--line);margin-top:1.5rem;font-size:.75rem;line-height:1.7}
+
+/* ---------- FAB ---------- */
+.fab{position:fixed;right:20px;bottom:20px;z-index:90;width:54px;height:54px;border-radius:50%;
+  background:var(--wa);display:grid;place-items:center;color:#fff;
+  box-shadow:0 14px 34px -10px rgba(37,211,102,.6);transition:transform .25s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:27px;height:27px}
+
+/* ---------- Reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:960px){
+  .hero-grid,.feat-grid,.ben-grid,.price-wrap{grid-template-columns:1fr}
+  .hero-visual{order:-1;max-width:520px;margin-inline:auto}
+  .float-card{left:8px}
+  .steps-grid{grid-template-columns:1fr 1fr}
+  .step::after{display:none}
+  .nav-links{display:none}
+}
+@media(max-width:560px){
+  .cards{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .hero-ctas .btn{width:100%}
+  .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav id="nav">
+  <div class="container nav-in">
+    <a href="#" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </span>
+      <span>Vigía VIP<small>Respuestas de contacto</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#como">Cómo funciona</a></li>
+      <li><a href="#precio">Precio</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://mega.nz/file/6kYHHTxL#OM03uKRtxmb99ow8hvTfFxO7tOF3HyynpIj6Vk6ahYA" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Probar gratis
+    </a>
+  </div>
+</nav>
+
+<!-- ===== HERO · IMAGEN 1 ===== -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        Android · Sin root · Prueba 5 días
+      </span>
+      <h1>¿Tu próximo cliente importante te escribe…<br>y <span class="hl">no lo ves?</span></h1>
+      <p class="lead">Vigía de Respuestas VIP vigila tus notificaciones y <b>suena con alarma, voz y vibración solo cuando te escriben tus contactos VIP</b> por WhatsApp, SMS, Messenger o Telegram. El resto del ruido, ni lo enteras.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="https://mega.nz/file/6kYHHTxL#OM03uKRtxmb99ow8hvTfFxO7tOF3HyynpIj6Vk6ahYA" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar APK · 5 días gratis
+        </a>
+        <a class="btn btn-ghost" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20probar%20Vig%C3%ADa%20VIP%205%20d%C3%ADas%20gratis" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.45-.15-.65.15-.19.29-.75.94-.92 1.14-.17.19-.34.21-.63.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.45.13-.6.13-.13.29-.34.44-.51.14-.17.19-.3.29-.49.1-.2.05-.37-.02-.52-.08-.15-.66-1.58-.9-2.16-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.5.07-.77.36-.26.29-1 .98-1 2.39 0 1.4 1.03 2.76 1.17 2.95.15.2 2.02 3.08 4.9 4.32.68.3 1.22.47 1.64.6.69.22 1.32.19 1.81.12.56-.09 1.7-.7 1.94-1.37.24-.68.24-1.25.17-1.37-.07-.12-.26-.2-.56-.34zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.43 4.42-9.85 9.89-9.85a9.8 9.8 0 0 1 9.88 9.87c0 5.43-4.42 9.85-9.88 9.85zm8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .14 5.36.13 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.24-1.64a11.87 11.87 0 0 0 5.8 1.48h.01c6.55 0 11.9-5.36 11.92-11.94a11.9 11.9 0 0 0-3.5-8.44z"/></svg>
+          Dudas por WhatsApp
+        </a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Instalación en 3 minutos</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Funciona con la app cerrada</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Licencia vitalicia $3</span>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal>
+      <div class="hero-frame"><img src="imagen-1.jpg" alt="Un empresario se alarma al descubrir que perdió el mensaje de un cliente importante; Vigía VIP lo habría avisado"></div>
+      <div class="float-card">
+        <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg></span>
+        <span><b>Contacto VIP · Juan Pérez</b><i>"¿Podemos hablar?" — WhatsApp</i></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Franja de canales ===== -->
+<div class="channels">
+  <div class="container ch-in">
+    <b>Vigila tus mensajes en:</b>
+    <span class="pill"><span class="sw" style="background:#25D366"></span>WhatsApp</span>
+    <span class="pill"><span class="sw" style="background:#34B7F1"></span>WhatsApp Business</span>
+    <span class="pill"><span class="sw" style="background:#F6B93B"></span>SMS</span>
+    <span class="pill"><span class="sw" style="background:#0084FF"></span>Messenger</span>
+    <span class="pill"><span class="sw" style="background:#2AABEE"></span>Telegram</span>
+  </div>
+</div>
+
+<!-- ===== FUNCIONES · IMAGEN 2 ===== -->
+<section class="features" id="funciones">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Funciones principales</span>
+      <h2>Tus contactos VIP, siempre en primer plano</h2>
+      <p class="lead">No es otro gestor de mensajes: es un vigilante que solo interrumpe por lo que de verdad importa.</p>
+    </div>
+    <div class="feat-grid">
+      <img class="feat-img" src="imagen-2.jpg" alt="Pantalla de Vigía VIP con la lista de contactos VIP: clientes, familia, amigos y socios" data-reveal loading="lazy">
+      <div class="cards">
+        <div class="card" data-reveal>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></span>
+          <h3>Alarma con voz</h3>
+          <p>Anuncia en voz alta quién escribe, por qué canal y qué dice. Manos libres real.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M1 9v6M23 9v6"/></svg></span>
+          <h3>App cerrada = sigue alerta</h3>
+          <p>Alarma nativa a pantalla completa: enciende el móvil, sube el volumen y vibra.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+          <h3>Historial persistente</h3>
+          <p>Todo se guarda en SQLite: busca, filtra, conserva (📌), purga y exporta CSV/JSON.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <h3>Respuesta rápida</h3>
+          <p>Responde, llama o abre el chat desde la alarma, sin perder tiempo buscando.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <h3>Sin root, sin trucos</h3>
+          <p>Solo el permiso estándar de "Acceso a notificaciones", que tú revocas cuando quieras.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <h3>VIP por canal</h3>
+          <p>Activa o pausa cada contacto por canal, importa/exporta tu lista en JSON.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFICIOS · IMAGEN 3 ===== -->
+<section class="benefits">
+  <div class="container ben-grid">
+    <div>
+      <span class="eyebrow">Por qué funciona</span>
+      <h2 style="margin-bottom:1rem">Que ningún mensaje importante se pierda</h2>
+      <p class="lead" style="margin-bottom:1.5rem">Tú decides quién merece una alerta. La app hace el resto, en segundo plano, 24/7.</p>
+      <ul class="ben-list">
+        <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><b>Lee el remitente y el texto real</b><p>Mensajes largos, fotos, audios y hasta chats de grupo ("Nombre: texto"). Si llega un número, lo busca en tus contactos.</p></div></li>
+        <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><b>4 tonos y duración configurable</b><p>15, 30 o 60 segundos, o hasta que silencies. Restaura tu volumen al terminar.</p></div></li>
+        <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><b>Responde por el medio que elijas</b><p>WhatsApp, SMS directo, llamada, correo, compartir o copiar el mensaje. Con texto previo opcional.</p></div></li>
+        <li data-reveal><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <div><b>Panel de diagnóstico real</b><p>Estado de los 10 permisos y del motor en un vistazo, con acceso directo a cada ajuste.</p></div></li>
+      </ul>
+    </div>
+    <img class="ben-img" src="imagen-3.jpg" alt="Mujer profesional sonriendo con su móvil: con Vigía VIP ningún mensaje importante se pierde" data-reveal loading="lazy">
+  </div>
+</section>
+
+<!-- ===== PASOS ===== -->
+<section id="como">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Puesta en marcha</span>
+      <h2>En 4 pasos y menos de 3 minutos</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step" data-reveal><span class="num">PASO 01</span><h3>Descarga la APK</h3><p>Botón de descarga con enlace directo. Instálala aceptando "apps desconocidas".</p></div>
+      <div class="step" data-reveal><span class="num">PASO 02</span><h3>Concede permisos</h3><p>Acceso a notificaciones, mostrar sobre otras apps y sin restricción de batería.</p></div>
+      <div class="step" data-reveal><span class="num">PASO 03</span><h3>Añade tus VIPs</h3><p>Elige contactos y canales: clientes, socios, familia. Pausa o silencia a quien quieras.</p></div>
+      <div class="step" data-reveal><span class="num">PASO 04</span><h3>Activa vigilancia</h3><p>Pulsa "Activar Vigilancia" y prueba la alarma. A partir de ahí, trabaja sola.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;font-size:.85rem;color:var(--faint)">¿Atascado? El <a href="https://mega.nz/file/f0JTGRCZ#03dfHdMDB6cQwqRv7SN1O8ziBwFBr8LY7uiTNeJwQY0" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">tutorial completo en PDF</a> explica cada ajuste, incluida la configuración para Xiaomi, Huawei, Oppo y Samsung.</p>
+  </div>
+</section>
+
+<!-- ===== PRECIO ===== -->
+<section class="pricing" id="precio">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Precio de lanzamiento</span>
+      <h2>Prueba 5 días gratis. Luego, $3 para siempre.</h2>
+    </div>
+    <div class="price-wrap">
+      <div class="price-note" data-reveal>
+        <h3>Una licencia, un dispositivo, sin suscripciones.</h3>
+        <p>Al instalar, la app funciona completa durante <b style="color:var(--gold)">5 días de prueba</b>. Si te convence, activas tu licencia vitalicia por el precio de lanzamiento.</p>
+        <p class="flow"><b>Activación en 2 minutos:</b><br>1. La app te muestra tu ID de dispositivo.<br>2. Nos lo envías por WhatsApp.<br>3. Te devolvemos tu clave única y listo.</p>
+      </div>
+      <div class="price-card" data-reveal>
+        <span class="tag">Oferta de lanzamiento</span>
+        <div class="price-row"><span class="old">$5</span><span class="now">$3</span><span class="cur">USD</span></div>
+        <p class="price-sub"><b>5 días gratis</b> al instalar · licencia vitalicia</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Alarma con voz, vibración y pantalla completa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>WhatsApp, Business, SMS, Messenger y Telegram</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Historial SQLite + exportación CSV / JSON</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respuesta rápida por cualquier canal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tutorial completo y soporte directo por WhatsApp</li>
+        </ul>
+        <a class="btn btn-gold" href="https://mega.nz/file/6kYHHTxL#OM03uKRtxmb99ow8hvTfFxO7tOF3HyynpIj6Vk6ahYA" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar y probar 5 días gratis
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20activar%20mi%20licencia%20de%20Vig%C3%ADa%20VIP%20%243.%20Mi%20ID%20de%20dispositivo%20es%3A%20" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.45-.15-.65.15-.19.29-.75.94-.92 1.14-.17.19-.34.21-.63.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.45.13-.6.13-.13.29-.34.44-.51.14-.17.19-.3.29-.49.1-.2.05-.37-.02-.52-.08-.15-.66-1.58-.9-2.16-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.5.07-.77.36-.26.29-1 .98-1 2.39 0 1.4 1.03 2.76 1.17 2.95.15.2 2.02 3.08 4.9 4.32.68.3 1.22.47 1.64.6.69.22 1.32.19 1.81.12.56-.09 1.7-.7 1.94-1.37.24-.68.24-1.25.17-1.37-.07-.12-.26-.2-.56-.34zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.43 4.42-9.85 9.89-9.85a9.8 9.8 0 0 1 9.88 9.87c0 5.43-4.42 9.85-9.88 9.85zm8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .14 5.36.13 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.24-1.64a11.87 11.87 0 0 0 5.8 1.48h.01c6.55 0 11.9-5.36 11.92-11.94a11.9 11.9 0 0 0-3.5-8.44z"/></svg>
+          Pedir mi licencia por WhatsApp
+        </a>
+        <p class="price-fine">Pago único · la licencia queda permanente en tu dispositivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Todo lo que quieres saber antes de instalar</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button>¿La app lee mis mensajes sin mi permiso?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>No. Requiere el permiso estándar de Android "Acceso a notificaciones", que tú concedes manualmente y puedes revocar en cualquier momento. No necesita root.</p></div></div></div>
+      <div class="faq-item"><button>¿Funciona con la app cerrada o la pantalla apagada?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>Sí. Usa una alarma nativa de pantalla completa que enciende el móvil. Requiere "Mostrar sobre otras apps" y, en Android 14+, conceder el permiso de pantalla completa.</p></div></div></div>
+      <div class="faq-item"><button>¿Por qué a veces no suena en Xiaomi, Huawei u Oppo?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>Esas marcas cierran apps en segundo plano. Activa el "inicio automático" de Vigía y quítale la restricción de batería. El tutorial explica cómo hacerlo en cada capa.</p></div></div></div>
+      <div class="faq-item"><button>¿Qué pasa cuando terminan los 5 días gratis?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>La app se pausa y muestra la pantalla de licencia con tu ID de dispositivo. Nos lo envías por WhatsApp y te devolvemos tu clave única: pagando $3 (precio de lanzamiento), la licencia queda permanente.</p></div></div></div>
+      <div class="faq-item"><button>¿Se pierde mi historial si desinstalo?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>Sí, la base de datos se borra junto con la app. Antes de desinstalar, exporta un respaldo CSV o JSON desde el historial: se guardan en la carpeta Descargas.</p></div></div></div>
+      <div class="faq-item"><button>¿Y si tengo dudas durante la instalación?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-body"><div><p>Escríbeme por WhatsApp con un pantallazo y te guío paso a paso. El soporte es directo, sin tickets ni esperas.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="final">
+  <div class="container">
+    <div class="panel" data-reveal>
+      <h2>Deja de perder clientes por un mensaje sin leer</h2>
+      <p>Descárgala ahora y compruébalo durante 5 días, gratis y sin compromiso.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="https://mega.nz/file/6kYHHTxL#OM03uKRtxmb99ow8hvTfFxO7tOF3HyynpIj6Vk6ahYA" target="_blank" rel="noopener">⬇ Descargar APK</a>
+        <a class="btn btn-ghost" href="https://mega.nz/file/f0JTGRCZ#03dfHdMDB6cQwqRv7SN1O8ziBwFBr8LY7uiTNeJwQY0" target="_blank" rel="noopener">📖 Ver tutorial</a>
+        <a class="btn btn-wa" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20probar%20Vig%C3%ADa%20VIP" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-in">
+      <a href="#" class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+        <span>Vigía VIP</span>
+      </a>
+      <ul class="foot-links">
+        <li><a href="https://mega.nz/file/6kYHHTxL#OM03uKRtxmb99ow8hvTfFxO7tOF3HyynpIj6Vk6ahYA" target="_blank" rel="noopener">Descargar</a></li>
+        <li><a href="https://mega.nz/file/f0JTGRCZ#03dfHdMDB6cQwqRv7SN1O8ziBwFBr8LY7uiTNeJwQY0" target="_blank" rel="noopener">Tutorial</a></li>
+        <li><a href="https://wa.me/573000000000" target="_blank" rel="noopener">Soporte</a></li>
+      </ul>
+    </div>
+    <p class="foot-legal">Para Android · Requiere permisos de notificaciones · Sin root.<br>
+    WhatsApp, WhatsApp Business, Messenger y Telegram son marcas de sus respectivos propietarios. Esta app no está afiliada ni patrocinada por ellos.<br>
+    © <span id="year">2026</span> Vigía de Respuestas VIP · Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/573000000000?text=Hola%2C%20tengo%20una%20duda%20sobre%20Vig%C3%ADa%20VIP" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.26-.1-.45-.15-.65.15-.19.29-.75.94-.92 1.14-.17.19-.34.21-.63.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.04-.17-.3-.02-.45.13-.6.13-.13.29-.34.44-.51.14-.17.19-.3.29-.49.1-.2.05-.37-.02-.52-.08-.15-.66-1.58-.9-2.16-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.5.07-.77.36-.26.29-1 .98-1 2.39 0 1.4 1.03 2.76 1.17 2.95.15.2 2.02 3.08 4.9 4.32.68.3 1.22.47 1.64.6.69.22 1.32.19 1.81.12.56-.09 1.7-.7 1.94-1.37.24-.68.24-1.25.17-1.37-.07-.12-.26-.2-.56-.34zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.26c0-5.43 4.42-9.85 9.89-9.85a9.8 9.8 0 0 1 9.88 9.87c0 5.43-4.42 9.85-9.88 9.85zm8.42-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .14 5.36.13 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.24-1.64a11.87 11.87 0 0 0 5.8 1.48h.01c6.55 0 11.9-5.36 11.92-11.94a11.9 11.9 0 0 0-3.5-8.44z"/></svg>
+</a>
+
+<script>
+// Nav con fondo al hacer scroll
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+// Reveal suave al entrar en pantalla
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+
+// FAQ acordeón (uno abierto a la vez)
+document.querySelectorAll('.faq-item button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const item=b.parentElement, open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+    if(!open)item.classList.add('open');
+  });
+});
+
+// Año dinámico
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
